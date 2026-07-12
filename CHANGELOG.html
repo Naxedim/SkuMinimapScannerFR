@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Sku Minimap Scanner FR</title>
+<style>
+:root{
+  --bg:#f7f4ee;--fg:#272013;--muted:#6f6552;--border:#e3dccc;
+  --accent:#b06a1c;--accent2:#8a5214;--code-bg:#efe8da;--code-fg:#8a4a00;--card:#fffdf8;
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#191712;--fg:#e9e2d3;--muted:#a99f8b;--border:#38322a;
+  --accent:#e0954a;--accent2:#f1bd7e;--code-bg:#2a2620;--code-fg:#f1bd7e;--card:#221e17;
+}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.65;font-size:16px}
+.wrap{max-width:840px;margin:0 auto;padding:2rem 1.25rem 4rem}
+header{border-bottom:2px solid var(--border);padding-bottom:1rem;margin-bottom:1.5rem}
+h1{font-size:1.9rem;margin:.2rem 0;color:var(--accent2)}
+.sub{color:var(--muted);margin:.2rem 0 .3rem}
+h3{font-size:1.25rem;margin:1.8rem 0 .3rem;color:var(--accent2);
+  border-left:4px solid var(--accent);padding-left:.6rem}
+h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);
+  margin:1rem 0 .3rem}
+ul{margin:.3rem 0 .8rem;padding-left:1.3rem}
+li{margin:.35rem 0}
+code{background:var(--code-bg);color:var(--code-fg);padding:.1rem .35rem;
+  border-radius:4px;font-family:"Cascadia Code",Consolas,Menlo,monospace;font-size:.87em}
+em{color:var(--accent2);font-style:normal}
+strong{color:var(--fg)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Journal des modifications — Sku Minimap Scanner FR</h1>
+  <p class="sub">Toutes les modifications importantes apportées à ce module complémentaire sont consignées ici.</p>
+</header>
+
+<main>
+  <h3>[1.1.0] — 2026-07-10</h3>
+  <h4>Corrigé</h4>
+  <ul>
+    <li><strong>Compatibilité avec Sku 42 (refonte majeure de l'architecture de Sku)</strong> :
+      <ul>
+        <li>Les surcharges de fonctions ciblent désormais le sous-module <code>SkuCore.MinimapScanner</code> (nouveau module AceAddon désactivable) au lieu de <code>SkuCore</code> directement — les raccourcis clavier et le pilote de notification automatique de Sku 42 appellent <code>SkuCore.MinimapScanner:MinimapScan(...)</code>, les anciennes surcharges n'étaient donc plus jamais exécutées.</li>
+        <li>Lecture/écriture des réglages via la nouvelle façade <code>SkuSettings:Sub("SkuCore")</code> au lieu de <code>SkuOptions.db.profile["SkuCore"]</code> (supprimé).</li>
+        <li>Fonctions de géométrie déplacées : <code>SkuNav.Geo:Distance</code>, <code>SkuNav.Geo:GetCurrentAreaId</code>, <code>SkuNav.Geo:GetAreaData</code> (anciennement sur <code>SkuNav</code>).</li>
+        <li>Centrage du curseur via <code>SkuCore.GameWorldObjects:GameWorldObjectsCenterMouseCursor</code> (anciennement <code>SkuCore:GameWorldObjectsCenterMouseCursor</code>).</li>
+        <li>Drapeaux d'état du scan (<code>IsMMScanning</code>, <code>MinimapScanFastRunning</code>, <code>noMouseOverNotification</code>) et ressources internes (<code>minimapChildren</code>, <code>minimapScannerFrame</code>, <code>tMinimapScanPrevState</code>) lus/écrits sur le module <code>SkuCore.MinimapScanner</code> afin que l'arrêt du scan (<code>MinimapStopScan</code>) et la restauration de la minimap par Sku fonctionnent correctement.</li>
+        <li>Déséchappement des tooltips via <code>SkuUtil:Unescape</code> (nouveau) avec repli sur <code>SkuChat:Unescape</code> (ancien).</li>
+        <li>Respect de l'interrupteur Fonctionnalités de Sku 42 : les scans ne démarrent pas si le module MinimapScanner est désactivé (<code>IsEnabled</code>).</li>
+        <li><code>StoreMinimap</code>/<code>RestoreMinimap</code> ne sont plus réimplémentés : utilisation des versions du module (leur état interne étant local au fichier de Sku, une réimplémentation aurait désynchronisé la restauration).</li>
+      </ul>
+    </li>
+    <li>Message d'erreur explicite au login si le module <code>SkuCore.MinimapScanner</code> est introuvable (version de Sku incompatible).</li>
+  </ul>
+
+  <h3>[1.0.1] — 2026-07-01</h3>
+  <h4>Ajouté</h4>
+  <ul>
+    <li><strong>Compatibilité multi-version (Vanilla &amp; TBC Anniversary)</strong> :
+      <ul>
+        <li>Création de fichiers de configuration TOC spécifiques : <code>SkuMinimapScannerFR_Vanilla.toc</code> (Interface 11508) et <code>SkuMinimapScannerFR_TBC.toc</code> (Interface 20505) pour assurer un chargement natif sans avertissement « Addon obsolète » sur les clients TBC Anniversary et Classic Era.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>[1.0.0] — 2026-07-01</h3>
+  <h4>Ajouté</h4>
+  <ul>
+    <li><strong>Base de données localisée en français</strong> :
+      <ul>
+        <li>Traduction et prise en charge de 27 types de gisements de minerais.</li>
+        <li>Traduction et prise en charge de 45 types de plantes et herbes.</li>
+        <li>Traduction et prise en charge de 7 types de nuages de gaz (pour les ingénieurs).</li>
+        <li>Traduction et prise en charge de 15 types de coffres (verrouillés, solides, cabossés, en gangrefer, etc.).</li>
+      </ul>
+    </li>
+    <li><strong>Annonces audio vocales (TTS) et textuelles en français</strong> :
+      <ul>
+        <li>Traduction des directions cardinales et intercardinales (<em>nord</em>, <em>nord-est</em>, <em>est</em>, <em>sud-est</em>, <em>sud</em>, <em>sud-ouest</em>, <em>ouest</em>, <em>nord-ouest</em>).</li>
+        <li>Utilisation du mot <em>« mètres »</em> pour annoncer les distances calculées.</li>
+      </ul>
+    </li>
+    <li><strong>Création de points de cheminement (Waypoints)</strong> :
+      <ul>
+        <li>Enregistrement des positions des ressources sous forme de points de cheminement rapides Sku navigables (utilisant le nom de waypoint localisé de Sku <code>Sku.L["Quick waypoint"]</code> pour une compatibilité totale avec <code>SkuNav</code>).</li>
+      </ul>
+    </li>
+    <li><strong>Intégration dynamique dans l'interface et les options de Sku</strong> :
+      <ul>
+        <li>Traduction du menu principal de scan en <em>« Détection des ressources »</em>.</li>
+        <li>Ajout d'un menu de configuration <em>« Coffres »</em> dans les options pour basculer individuellement l'état de scan de chaque type de coffre.</li>
+        <li>Injection des termes français dans la table <code>SkuCore.RessourceTypes</code> lors du login pour restaurer la fonctionnalité native de détection au survol du curseur (<em>gameWorldObjects</em> / mouseover) qui était défaillante sur le client français.</li>
+      </ul>
+    </li>
+    <li><strong>Sécurité et performance</strong> :
+      <ul>
+        <li>L'addon ne s'active et ne surcharge les fonctions de Sku que si le client de jeu est configuré en français (<code>frFR</code>).</li>
+      </ul>
+    </li>
+  </ul>
+</main>
+
+<footer>Sku Minimap Scanner FR · Auteur : Antigravity · Dépendance : Sku · <a href="Lisez-moi.html">Lisez-moi</a></footer>
+</div>
+</body>
+</html>

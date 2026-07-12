@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sku Minimap Scanner FR — Lisez-moi</title>
+<style>
+:root{
+  --bg:#f7f4ee;--fg:#272013;--muted:#6f6552;--border:#e3dccc;
+  --accent:#b06a1c;--accent2:#8a5214;--code-bg:#efe8da;--code-fg:#8a4a00;--card:#fffdf8;
+}
+@media (prefers-color-scheme:dark){
+:root{
+  --bg:#191712;--fg:#e9e2d3;--muted:#a99f8b;--border:#38322a;
+  --accent:#e0954a;--accent2:#f1bd7e;--code-bg:#2a2620;--code-fg:#f1bd7e;--card:#221e17;
+}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.65;font-size:16px}
+.wrap{max-width:840px;margin:0 auto;padding:2rem 1.25rem 4rem}
+header{border-bottom:2px solid var(--border);padding-bottom:1rem;margin-bottom:1.5rem}
+h1{font-size:1.9rem;margin:.2rem 0;color:var(--accent2)}
+.sub{color:var(--muted);margin:.2rem 0 .3rem}
+h2{font-size:1.35rem;margin:1.8rem 0 .4rem;color:var(--accent2)}
+ul{margin:.3rem 0 .8rem;padding-left:1.3rem}
+ol{margin:.3rem 0 .8rem;padding-left:1.5rem}
+li{margin:.35rem 0}
+p{margin:.5rem 0}
+code{background:var(--code-bg);color:var(--code-fg);padding:.1rem .35rem;
+  border-radius:4px;font-family:"Cascadia Code",Consolas,Menlo,monospace;font-size:.87em}
+strong{color:var(--fg)}
+.ok{color:#2e8b2e;font-weight:600}
+@media (prefers-color-scheme:dark){.ok{color:#7ed77e}}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Sku Minimap Scanner FR</h1>
+  <p class="sub">Module complémentaire qui étend et adapte la détection de ressources (scanner de minimap) de l'addon <strong>Sku</strong> pour les clients de jeu en version française (WoW Classic / TBC Anniversary / WotLK).</p>
+</header>
+
+<main>
+  <h2>1. Fonctionnalités</h2>
+  <ul>
+    <li>Détection des <strong>gisements de minerai</strong> (27 types traduits et pris en charge).</li>
+    <li>Détection des <strong>plantes et herbes</strong> (45 types traduits et pris en charge).</li>
+    <li>Détection des <strong>nuages de gaz</strong> (7 types de nuages pour ingénieurs traduits).</li>
+    <li>Détection des <strong>coffres</strong> (15 types, y compris verrouillés, cabossés, solides et en gangrefer).</li>
+    <li>Annonces audio vocales (TTS) et textuelles entièrement en français :
+      <ul>
+        <li>Directions localisées : nord, nord-est, est, sud-est, sud, sud-ouest, ouest, nord-ouest.</li>
+        <li>Distance annoncée en « mètres ».</li>
+      </ul>
+    </li>
+    <li>Création automatique de <strong>points de cheminement (Waypoints)</strong> Sku navigables, compatibles avec SkuNav (sous forme de points de passage rapides).</li>
+    <li>Intégration complète dans les menus de configuration de Sku :
+      <ul>
+        <li>Traduction automatique du menu Sku : « Détection des ressources ».</li>
+        <li>Nouveau sous-menu « Coffres » pour activer ou désactiver la détection de chaque type de coffre individuellement.</li>
+      </ul>
+    </li>
+    <li>Correction automatique de la détection au survol du curseur (mouseover) pour les plantes et gisements de minerais sur le client français.</li>
+  </ul>
+
+  <h2>2. Installation</h2>
+  <ol>
+    <li>Copiez le dossier entier <code>SkuMinimapScannerFR</code>.</li>
+    <li>Collez-le dans votre répertoire d'addons de World of Warcraft, par exemple :
+      <ul>
+        <li>WoW Classic Era : <code>.../World of Warcraft/_classic_/Interface/AddOns/</code></li>
+        <li>WoW TBC Anniversary : <code>.../World of Warcraft/_anniversary_/Interface/AddOns/</code></li>
+      </ul>
+    </li>
+    <li>Assurez-vous que <strong>Sku</strong> et <strong>SkuMinimapScannerFR</strong> sont tous deux cochés/activés dans la liste des addons sur l'écran de sélection de vos personnages.</li>
+    <li>Lancez le jeu avec votre client en langue française (<code>frFR</code>).</li>
+  </ol>
+
+  <h2>3. Utilisation et commandes</h2>
+  <ul>
+    <li>Au chargement du jeu, le message suivant apparaît dans le tchat : <span class="ok">« SkuMinimapScannerFR chargé avec succès ! »</span></li>
+    <li>Le module utilise les mêmes raccourcis clavier natifs de Sku pour le scan de minimap (balayage large et balayage étroit).</li>
+    <li>Configurez les ressources à détecter dans le menu de Sku : <strong>Options → Détection des ressources</strong>.</li>
+    <li>Commande de tchat Sku standard : <code>/activeSeekings</code> (ou <code>/as</code>) pour répertorier et faire lire à voix haute vos recherches de ressources actives.</li>
+  </ul>
+
+  <h2>4. Compatibilité</h2>
+  <ul>
+    <li>Nécessite l'addon de base <strong>Sku</strong> (déclaré comme dépendance), version 42 ou compatible.</li>
+    <li>Ne s'exécute et n'applique les modifications de traduction/scan que si la langue de votre jeu est configurée en français (<code>frFR</code>). Sur un client anglais ou allemand, le comportement par défaut de Sku est conservé.</li>
+  </ul>
+</main>
+
+<footer>Sku Minimap Scanner FR · Auteur : Antigravity · Dépendance : Sku · <a href="CHANGELOG.html">Journal des modifications</a></footer>
+</div>
+</body>
+</html>
