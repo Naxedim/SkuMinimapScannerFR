@@ -1,7 +1,7 @@
 ﻿## Interface: 11508
 ## Title: Sku Minimap Scanner FR
-## Notes: Supplementary module/addon for Sku to scan minimap resources (ores, herbs, chests) on French clients.
-## Version: 1.1.0
+## Notes: Supplementary module/addon for Sku to scan minimap resources (ores, herbs, gas, chests, fishing pools) on French clients.
+## Version: 1.2.0
 ## Author: Naxedim
 ## Dependencies: Sku
 ## RequiredDeps: Sku

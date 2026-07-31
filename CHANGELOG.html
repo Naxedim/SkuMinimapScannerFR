@@ -46,6 +46,42 @@ a{color:var(--accent)}
 </header>
 
 <main>
+  <h3>[1.2.0] — 2026-07-31</h3>
+  <h4>Ajouté</h4>
+  <ul>
+    <li><strong>Détection des bancs de poisson</strong> : nouvelle catégorie <code>fishing</code> regroupant les
+      <em>42 noms d'objets de pêche français</em> du jeu (Classic, Burning Crusade et Wrath of the Lich King) —
+      bancs de bouches-noires huileux et de lutjans de nagefeu dans leurs quatre variantes (petit, clairsemé,
+      grouillant, abondant), sagerelles et grandes sagerelles, anguilles pierre-écaille, poissons déviants,
+      courbines, nappe de naphte, remous d'eau élémentaire, eaux troubles et agitées, débris de la Voile sanglante,
+      débris de goélette, débris trempés, débris flottants, déchets flottants, poissons-spores, bancs mixtes
+      (eaux saumâtres et Hautes-terres), dards, éperlans, tassergals, eau pure, détritus de la pompe à vapeur,
+      rascasses dos-de-moule, demoiselles aileron-de-dragon, harengs crocs-pointus, saumons glaciaires,
+      poissons-méduses boréens, raies manta impériales, baudroies abyssales, seiches lueur-de-lune, méduses et
+      vairons nageverres.
+      <ul>
+        <li>Les bancs sont détectés comme les autres ressources, aussi bien par le balayage complet
+          (<code>MinimapScan</code>) que par le balayage rapide (<code>MinimapScanFast</code>) et la lecture directe
+          des icônes de la minicarte (<code>MinimapScanChildFrames</code>).</li>
+        <li><em>Prérequis du jeu</em> : les bancs n'apparaissent sur la minicarte que si la traque
+          <strong>« Trouver un poisson »</strong> est active (Journal érodé par les intempéries, métier Pêche).</li>
+        <li>Les noms sont classés du plus précis au plus générique : « Petit banc de sagerelles » est reconnu avant
+          « Banc de sagerelles », et « Banc de poissons » reste en dernier, pour que le nom annoncé soit toujours le
+          plus exact possible.</li>
+      </ul>
+    </li>
+    <li><strong>Nouveau groupe d'options « Bancs de poisson »</strong> dans <em>Détection des ressources</em>, avec une case
+      à cocher par type de banc (toutes cochées par défaut), sur le même principe que le groupe « Coffres ».</li>
+  </ul>
+  <h4>Modifié</h4>
+  <ul>
+    <li>Les catégories ajoutées par ce module (coffres et bancs de poisson) sont désormais gérées par un mécanisme commun :
+      absentes des réglages par défaut de Sku, elles sont considérées comme actives tant que rien n'a été décoché, et leur
+      groupe d'options est construit par une seule et même fonction.</li>
+    <li>Les noms français des bancs de poisson sont également injectés dans <code>SkuCore.RessourceTypes.fishing</code>
+      (clés <code>enUS</code> et <code>frFR</code>), catégorie qui n'existe pas dans Sku et qui est créée par ce module.</li>
+  </ul>
+
   <h3>[1.1.0] — 2026-07-10</h3>
   <h4>Corrigé</h4>
   <ul>

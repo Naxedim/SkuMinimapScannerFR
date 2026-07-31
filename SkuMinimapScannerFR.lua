@@ -114,6 +114,61 @@ local RessourceTypesFR = {
       [44] = "Lotus givré",
       [45] = "Chardon sanglant",
    },
+   -- Bancs de poisson (objets de type "banc de poissons" visibles sur la minicarte
+   -- lorsque la traque "Trouver un poisson" est active — Journal érodé par les
+   -- intempéries). Noms officiels frFR, vérifiés sur la base de données du jeu.
+   -- ORDRE IMPORTANT : le scan s'arrête au PREMIER nom trouvé dans l'infobulle et
+   -- la recherche se fait par sous-chaîne. Les variantes qualifiées (grouillant,
+   -- abondant, clairsemé, petit, grand...) doivent donc précéder le nom générique
+   -- qu'elles contiennent, sinon c'est le nom court qui serait annoncé.
+   fishing = {
+      -- Classic / Vanilla
+      [1] = "Banc grouillant de bouches-noires huileux",
+      [2] = "Banc abondant de bouches-noires huileux",
+      [3] = "Banc clairsemé de bouches-noires huileux",
+      [4] = "Petit banc de bouches-noires huileux",
+      [5] = "Banc de bouches-noires huileux",
+      [6] = "Banc grouillant de lutjans de nagefeu",
+      [7] = "Banc abondant de lutjans de nagefeu",
+      [8] = "Banc clairsemé de lutjans de nagefeu",
+      [9] = "Banc de lutjans de nagefeu",
+      [10] = "Banc de grandes sagerelles",
+      [11] = "Petit banc de sagerelles",
+      [12] = "Banc de sagerelles",
+      [13] = "Banc d'anguilles pierre-écaille",
+      [14] = "Banc de poissons déviants",
+      [15] = "Banc de courbines",
+      [16] = "Nappe de naphte",
+      [17] = "Remous d'eau élémentaire",
+      [18] = "Eaux troubles et agitées",
+      [19] = "Débris de la Voile sanglante",
+      [20] = "Débris de goélette",
+      [21] = "Débris trempés",
+      [22] = "Débris flottants",
+      [23] = "Déchets flottants",
+      -- Burning Crusade
+      [24] = "Banc de poissons-spores",
+      [25] = "Banc mixte en eaux saumâtres",
+      [26] = "Banc mixte des Hautes-terres",
+      [27] = "Banc de dards",
+      [28] = "Banc d'éperlans",
+      [29] = "Banc de tassergals",
+      [30] = "Eau pure",
+      [31] = "Détritus de la pompe à vapeur",
+      -- Wrath of the Lich King
+      [32] = "Banc de rascasses dos-de-moule",
+      [33] = "Banc de demoiselles aileron-de-dragon",
+      [34] = "Banc de harengs crocs-pointus",
+      [35] = "Banc de saumons glaciaires",
+      [36] = "Banc de poissons-méduses boréens",
+      [37] = "Banc de raies manta impériales",
+      [38] = "Banc de baudroies abyssales",
+      [39] = "Banc de seiches lueur-de-lune",
+      [40] = "Banc de méduses",
+      [41] = "Banc de vairons nageverres",
+      -- Générique : doit rester EN DERNIER (contenu dans plusieurs noms ci-dessus)
+      [42] = "Banc de poissons",
+   },
 }
 
 -- Scanning states and local variables
@@ -131,6 +186,7 @@ local toptionTypes = {
    "herbs",
    "gasCollector",
    "chests",
+   "fishing",
 }
 
 local tChildRessourceTypes = {
@@ -138,6 +194,15 @@ local tChildRessourceTypes = {
    RessourceTypesFR.herbs,
    RessourceTypesFR.gasCollector,
    RessourceTypesFR.chests,
+   RessourceTypesFR.fishing,
+}
+
+-- Catégories absentes des réglages par défaut de Sku : elles n'existent pas dans
+-- SkuCore.defaults.ressourceScanning, donc rien n'est enregistré tant que
+-- l'utilisateur n'a pas décoché une case → actives par défaut.
+local tOptionalCategories = {
+   chests = true,
+   fishing = true,
 }
 
 local tRessourceTypes = tChildRessourceTypes
@@ -163,14 +228,15 @@ end
 
 local function tIsRessourceEnabled(r, x)
    local tSettings = tGetSkuCoreSettings()
-   if toptionTypes[r] == "chests" then
-      -- Les coffres ne font pas partie des réglages par défaut de Sku : actifs par défaut
-      if tSettings.ressourceScanning.chests then
-         return tSettings.ressourceScanning.chests[x] ~= false
+   local tKey = toptionTypes[r]
+   local tCategory = tSettings.ressourceScanning[tKey]
+   if tOptionalCategories[tKey] then
+      if tCategory then
+         return tCategory[x] ~= false
       end
       return true
    end
-   return tSettings.ressourceScanning[toptionTypes[r]][x] ~= false
+   return tCategory[x] ~= false
 end
 
 function SkuFrenchMinimapScanner:GetDirectionToAsStringFR(tx, ty)
@@ -750,9 +816,23 @@ local function InjectFrenchLocales()
          SkuCore.RessourceTypes.gasCollector[x]["frFR"] = RessourceTypesFR.gasCollector[x]
       end
    end
+
+   -- Bancs de poisson : catégorie absente de Sku, on la crée entièrement
+   SkuCore.RessourceTypes.fishing = SkuCore.RessourceTypes.fishing or {}
+   for x = 1, #RessourceTypesFR.fishing do
+      if SkuCore.RessourceTypes.fishing[x] then
+         SkuCore.RessourceTypes.fishing[x]["enUS"] = RessourceTypesFR.fishing[x]
+         SkuCore.RessourceTypes.fishing[x]["frFR"] = RessourceTypesFR.fishing[x]
+      else
+         SkuCore.RessourceTypes.fishing[x] = {
+            enUS = RessourceTypesFR.fishing[x],
+            frFR = RessourceTypesFR.fishing[x],
+         }
+      end
+   end
 end
 
--- Inject Options in French and Chest options dynamically
+-- Inject Options in French and Chest/Fishing options dynamically
 local function InitOptionsFR()
    if not SkuCore or not SkuCore.options or not SkuCore.options.args or not SkuCore.options.args.ressourceScanning then
       return
@@ -796,38 +876,43 @@ local function InitOptionsFR()
       resScanning.args.notifyOnRessources.name = "Notifier à la détection"
    end
 
-   -- Add and populate Chests options dynamically
-   if not resScanning.args.chests then
-      resScanning.args.chests = {
-         name = "Coffres",
+   -- Ajoute et remplit dynamiquement les catégories absentes de Sku
+   -- (coffres, bancs de poisson) : cases cochées par défaut.
+   local function tAddOptionalCategory(aKey, aName, aOrder, aNames)
+      if resScanning.args[aKey] then return end
+      resScanning.args[aKey] = {
+         name = aName,
          type = "group",
-         order = 3.5,
+         order = aOrder,
          args = {},
       }
-      for x = 1, #RessourceTypesFR.chests do
-         resScanning.args.chests.args[x] = {
+      for x = 1, #aNames do
+         resScanning.args[aKey].args[x] = {
             order = x,
-            name = RessourceTypesFR.chests[x],
+            name = aNames[x],
             desc = "",
             type = "toggle",
             set = function(info, val)
                local tSettings = tGetSkuCoreSettings()
-               tSettings.ressourceScanning.chests = tSettings.ressourceScanning.chests or {}
-               tSettings.ressourceScanning.chests[x] = val
+               tSettings.ressourceScanning[aKey] = tSettings.ressourceScanning[aKey] or {}
+               tSettings.ressourceScanning[aKey][x] = val
             end,
             get = function(info)
                local tSettings = tGetSkuCoreSettings()
-               if not tSettings.ressourceScanning.chests then
+               if not tSettings.ressourceScanning[aKey] then
                   return true
                end
-               if tSettings.ressourceScanning.chests[x] == nil then
+               if tSettings.ressourceScanning[aKey][x] == nil then
                   return true
                end
-               return tSettings.ressourceScanning.chests[x]
+               return tSettings.ressourceScanning[aKey][x]
             end
          }
       end
    end
+
+   tAddOptionalCategory("chests", "Coffres", 3.5, RessourceTypesFR.chests)
+   tAddOptionalCategory("fishing", "Bancs de poisson", 3.6, RessourceTypesFR.fishing)
 end
 
 -- Hook on PLAYER_LOGIN to set up overrides and configurations
