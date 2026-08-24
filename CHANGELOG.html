@@ -46,6 +46,45 @@ a{color:var(--accent)}
 </header>
 
 <main>
+  <h3>[1.2.1] — 2026-08-24</h3>
+  <h4>Corrigé</h4>
+  <ul>
+    <li><strong>23 noms de ressources ne correspondaient pas à ceux du client français</strong> et n'étaient donc
+      jamais reconnus : le scanner compare les noms caractère par caractère avec le texte de l'infobulle, une
+      traduction approchée — ou un simple accent en trop — suffit à rendre une ressource invisible. Tous les noms
+      ont été revérifiés un par un sur la base de données du jeu en version <em>Burning Crusade</em>.
+      <ul>
+        <li><strong>Plantes et herbes (13)</strong> : <em>Viétérule</em> → <code>Vietérule</code>,
+          <em>Larme d'Arthas</em> → <code>Larmes d'Arthas</code>, <em>Sang de Grom</em> → <code>Gromsang</code>,
+          <em>Feuille de rêve</em> → <code>Feuillerêve</code>,
+          <em>Sauge-argent de montagne</em> → <code>Sauge-argent des montagnes</code>,
+          <em>Peste fleurie</em> → <code>Fleur de peste</code>, <em>Cap glacé</em> → <code>Calot de glace</code>,
+          <em>Gangreherbe</em> → <code>Gangrelette</code>, <em>Gloire des rêves</em> → <code>Glaurier</code>,
+          <em>Cône de terre</em> → <code>Terocône</code>, <em>Voile-de-raz</em> → <code>Voile-misère</code>,
+          <em>Pétale-de-néant</em> → <code>Néantine</code>, <em>Vigne cauchemar</em> → <code>Cauchemardelle</code>.</li>
+        <li><strong>Coffres (6)</strong> : <em>Coffre cabossé</em> → <code>Coffre abîmé</code>,
+          <em>Grand coffre abîmé</em> → <code>Grand coffre endommagé</code>,
+          <em>Grand coffre ferré</em> → <code>Grand coffre cerclé de fer</code>,
+          <em>Grand coffre en mithril ferré</em> → <code>Grand coffre cerclé de mithril</code>,
+          <em>Coffre en lambeaux</em> → <code>Coffre en morceaux</code>,
+          <em>Coffre en adamantite ferré</em> → <code>Coffre cerclé d'adamantite</code>.</li>
+        <li><strong>Nuages de gaz (2)</strong> : <em>Brume gangrénée</em> → <code>Gangrebrume</code>,
+          <em>Nuage de cendres</em> → <code>Nuage de braise</code>.</li>
+        <li><strong>Gisements de minerai (1)</strong> : <em>Filon de titane</em> → <code>Veine de titane</code>.</li>
+        <li><strong>Bancs de poisson (1)</strong> : <em>Nappe de naphte</em> → <code>Nappe de pétrole</code>
+          (<em>Nappe de naphte</em> est le nom d'une créature de la version moderne du jeu, pas celui du banc).</li>
+      </ul>
+    </li>
+    <li>Ces noms étant aussi injectés dans <code>SkuCore.RessourceTypes</code>, la correction profite également à la
+      détection au survol du curseur (<em>gameWorldObjects</em>), qui souffrait des mêmes erreurs.</li>
+  </ul>
+  <h4>À savoir</h4>
+  <ul>
+    <li>« Coffre endommagé » étant contenu dans « Grand coffre endommagé », un grand coffre est bien détecté mais
+      annoncé sous le nom court. Corriger ce détail imposerait de renuméroter les cases à cocher des coffres — et
+      donc de réinitialiser ce réglage chez les utilisateurs ; ce sera pour une prochaine version.</li>
+  </ul>
+
   <h3>[1.2.0] — 2026-07-31</h3>
   <h4>Ajouté</h4>
   <ul>
