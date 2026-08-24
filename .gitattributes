@@ -1,0 +1,6 @@
+# Fichiers utiles au dépôt mais inutiles dans l'addon installé : « git archive »
+# les laisse de côté, donc ils n'entrent pas dans le zip des releases.
+# La page https://naxedim.github.io/sku-addons/ lit description.json directement
+# depuis le dépôt (raw.githubusercontent), pas depuis le zip.
+description.json export-ignore
+.gitattributes export-ignore
